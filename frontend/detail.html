@@ -9,7 +9,6 @@
     <style>
         /* Bố cục chính theo dạng lưới 2 cột */
         .detail-layout { display: grid; grid-template-columns: 1.8fr 1fr; gap: 40px; margin-top: 30px; margin-bottom: 50px; }
-        
 
         /* Cột trái: Thông tin sân */
         .main-gallery img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); object-fit: cover; max-height: 450px; }
@@ -25,7 +24,7 @@
         .booking-sticky { position: sticky; top: 100px; height: fit-content; }
         .booking-card { background: #fff; padding: 30px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); border: 1px solid #f0f0f0; }
         .date-picker-custom { margin: 15px 0 25px; padding: 12px; width: 100%; border-radius: 10px; border: 1px solid #ddd; font-family: inherit; font-size: 1rem; }
-        
+
         /* Ma trận giờ */
         .slot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         .slot-item { padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; border: 2px solid #f0f0f0; transition: 0.3s; background: #fff; }
@@ -64,14 +63,14 @@
         .payment-status.online { background: #ecfeff; color: #0e7490; }
         .payment-status.paid { background: #dcfce7; color: #15803d; }
         .payment-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
-        
+
         @media (max-width: 768px) { .detail-layout { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="logo" onclick="location.href='/frontend/home.html'" style="cursor:pointer">SPORT<span>HUB</span></div>
-         <div class="nav-links">
+        <div class="nav-links">
             <a href="/frontend/home.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
             <a class="active" href="#"><i class="fa-solid fa-calendar-plus"></i> Đặt sân</a>
             <a href="/frontend/history.html"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử</a>
@@ -85,11 +84,10 @@
     </nav>
 
     <main class="container detail-page">
-    
-    <div class="detail-layout">
+        <div class="detail-layout">
             <div class="court-main-info detail-card">
                 <div class="main-gallery">
-                     <div id="courtImgFallback" class="image-placeholder">SportHub</div>
+                    <div id="courtImgFallback" class="image-placeholder">SportHub</div>
                     <img id="courtImg" src="" alt="Sân bóng" style="display:none">
                 </div>
 
@@ -112,6 +110,7 @@
                         <iframe id="googleMap" width="100%" height="350" frameborder="0" style="border:0"></iframe>
                     </div>
                 </div>
+
                 <div class="content-section">
                     <h3><i class="fa-solid fa-star"></i> Đánh giá sân</h3>
                     <div class="review-summary-card">
@@ -127,6 +126,7 @@
                             <div id="reviewEligibility" class="review-empty">Đăng nhập và đặt sân để gửi đánh giá.</div>
                         </div>
                     </div>
+
                     <div id="reviewForm" class="review-form-card" style="display:none">
                         <strong>Đánh giá trải nghiệm của bạn</strong>
                         <p id="reviewBookingInfo" class="hint"></p>
@@ -140,24 +140,26 @@
                         <textarea id="reviewContent" rows="3" maxlength="1000" placeholder="Chia sẻ nhận xét về chất lượng sân, ánh sáng, dịch vụ..."></textarea>
                         <button class="btn-primary" onclick="submitReview()"><i class="fa-solid fa-paper-plane"></i> Gửi đánh giá</button>
                     </div>
+
                     <div id="reviewList" class="review-list"></div>
                 </div>
             </div>
-            
 
             <aside class="booking-sticky">
                 <div class="booking-card">
                     <h3>Đặt lịch ngay</h3>
-                     <p class="hint">Chọn ngày và khung giờ còn trống. Chủ sân sẽ xác nhận đơn của bạn sau khi gửi yêu cầu.</p>
+                    <p class="hint">Chọn ngày và khung giờ còn trống. Chủ sân sẽ xác nhận đơn của bạn sau khi gửi yêu cầu.</p>
+
                     <div class="booking-form">
                         <label>Chọn ngày đá:</label>
                         <input type="date" id="bookingDate" class="date-picker-custom">
+
                         <div class="booking-stepper">
                             <span class="step active">1. Chọn ngày</span>
                             <span class="step">2. Chọn giờ</span>
                             <span class="step">3. Xác nhận</span>
                         </div>
- 
+
                         <div class="slot-legend">
                             <span class="legend-item"><i class="legend-dot available"></i> Trống</span>
                             <span class="legend-item"><i class="legend-dot selected"></i> Đã chọn</span>
@@ -165,16 +167,14 @@
                             <span class="legend-item"><i class="legend-dot no-price"></i> Thiếu giá</span>
                             <span class="legend-item"><i class="legend-dot closed"></i> Đóng/Bảo trì</span>
                         </div>
-                        
 
-                        <div id="slotContainer" class="slot-grid">
-                            </div>
+                        <div id="slotContainer" class="slot-grid"></div>
 
                         <div id="priceInfo" class="price-box" style="display:none">
-                             <div>
-                                
+                            <div>
                                 <span>Tổng thanh toán</span>
                                 <p id="bookingSummary" class="booking-summary"></p>
+
                                 <div id="quantitySelector" class="quantity-selector" style="display:none">
                                     <label for="bookingQuantity">Số sân đặt</label>
                                     <div class="quantity-controls">
@@ -184,12 +184,11 @@
                                     </div>
                                     <small id="quantityHint" class="text-muted"></small>
                                 </div>
-                            
                             </div>
                             <strong id="totalPrice">0đ</strong>
                         </div>
 
-                         <button id="btnConfirm" class="btn-primary btn-confirm-final" style="display:none" onclick="openBookingModal()">
+                        <button id="btnConfirm" class="btn-primary btn-confirm-final" style="display:none" onclick="openBookingModal()">
                             XÁC NHẬN ĐẶT SÂN <i class="fa-solid fa-chevron-right"></i>
                         </button>
                     </div>
@@ -203,35 +202,20 @@
             <button class="modal-close" onclick="closeBookingModal()" aria-label="Đóng">×</button>
             <h3>Xác nhận thông tin đặt sân</h3>
             <p class="modal-hint">Kiểm tra lại thông tin trước khi gửi yêu cầu cho chủ sân.</p>
- 
+
             <div class="booking-review">
-                <div>
-                    <span>Sân</span>
-                    <strong id="reviewCourtName">-</strong>
-                </div>
-                <div>
-                    <span>Ngày</span>
-                    <strong id="reviewDate">-</strong>
-                </div>
-                <div>
-                    <span>Khung giờ</span>
-                    <strong id="reviewTime">-</strong>
-                </div>
-                <div>
-                    <span>Số sân</span>
-                    <strong id="reviewQuantity">1</strong>
-                </div>
-                <div>
-                    <span>Tạm tính</span>
-                    <strong id="reviewPrice">0đ</strong>
-                </div>
+                <div><span>Sân</span><strong id="reviewCourtName">-</strong></div>
+                <div><span>Ngày</span><strong id="reviewDate">-</strong></div>
+                <div><span>Khung giờ</span><strong id="reviewTime">-</strong></div>
+                <div><span>Số sân</span><strong id="reviewQuantity">1</strong></div>
+                <div><span>Tạm tính</span><strong id="reviewPrice">0đ</strong></div>
             </div>
- 
+
             <div class="booking-note">
                 <label for="bookingNote">Ghi chú cho chủ sân (không bắt buộc)</label>
                 <textarea id="bookingNote" rows="3" placeholder="Ví dụ: cần thuê bóng, đến muộn 5 phút..."></textarea>
             </div>
- 
+
             <div class="payment-options">
                 <label>Phương thức thanh toán</label>
                 <div id="payAtCourtOption" class="payment-option active" onclick="selectPaymentMethod('tai_san')">
@@ -249,17 +233,17 @@
                     </div>
                 </div>
             </div>
- 
+
             <div class="confirm-actions">
                 <button class="btn-outline" onclick="closeBookingModal()">Xem lại</button>
                 <button id="submitBookingBtn" class="btn-primary" onclick="submitBooking()">Gửi yêu cầu đặt sân</button>
             </div>
         </div>
     </div>
- 
+
     <div id="toast" class="toast"></div>
-   
 
     <script src="/frontend/js/detail.js"></script>
 </body>
 </html>
+

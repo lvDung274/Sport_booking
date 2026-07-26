@@ -1,6 +1,15 @@
 const API_BASE_URL = '/api/bookings';
 
 document.addEventListener('DOMContentLoaded', () => {
+    populateCourtTypeSelect(document.getElementById('heroTypeFilter'), {
+        includeAll: true,
+        allLabel: 'Tất cả loại sân',
+    });
+    populateCourtTypeSelect(document.getElementById('typeFilter'), {
+        includeAll: true,
+        allLabel: 'Tất cả',
+    });
+
      const user = JSON.parse(localStorage.getItem('user') || '{}');
     if (user.ten) {
         document.getElementById('homeUserName').innerText = `Chào: ${user.ten}`;
@@ -92,19 +101,12 @@ function renderCourts(courts) {
 }
 
 function searchAction() {
-    const tenSan = document.getElementById('searchInput').value;
-    const loaiSanText = document.getElementById('typeFilter').value; 
-    
-    // Ánh xạ value của select sang loaiSanId trong DB của bạn
-    let loaiSanId = "";
-    if(loaiSanText === "football") loaiSanId = "1";
-    if(loaiSanText === "badminton") loaiSanId = "2";
-    if(loaiSanText === "tennis") loaiSanId = "3";
+    const tenSan = document.getElementById('searchInput').value.trim();
+    const loaiSanId = document.getElementById('typeFilter').value;
 
-    // Tạo Query String chuẩn cho backend/controllers/datSan.controller.js
-    let params = new URLSearchParams();
+    const params = new URLSearchParams();
     if (tenSan) params.append('tenSan', tenSan);
-    if (loaiSanId) params.append('loaiSanId', loaiSanId);
+    if (loaiSanId && loaiSanId !== 'all') params.append('loaiSanId', loaiSanId);
 
     fetchCourts(`?${params.toString()}`);
 }
@@ -143,6 +145,9 @@ function logoutCustomer() {
     localStorage.removeItem('user');
     window.location.href = '/frontend/login.html';
 }
+
+
+
 
 function escapeHtml(value) {
     return String(value || '').replace(/[&<>"']/g, (char) => ({

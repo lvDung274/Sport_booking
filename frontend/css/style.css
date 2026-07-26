@@ -149,9 +149,14 @@ button:hover {
   margin-bottom: 15px;
 }
 
+
+
+
 /* RESPONSIVE */
 @media (max-width: 600px) {
   .container {
     width: 90%;
   }
+  .app-footer-inner{ flex-direction: column; align-items:flex-start; }
 }
+

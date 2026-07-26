@@ -1,7 +1,7 @@
 -- Migration: đa sân + khung giờ theo chủ sân
--- Chạy trên DB sport_booking đã tồn tại
+-- Chạy trên DB "thethao1" đã tồn tại
 
-USE sport_booking;
+USE "thethao1";
 
 ALTER TABLE San ADD COLUMN IF NOT EXISTS soLuongSan INT NOT NULL DEFAULT 1 AFTER hinhAnh;
 ALTER TABLE DatSan ADD COLUMN IF NOT EXISTS soLuong INT NOT NULL DEFAULT 1 AFTER ngayDat;

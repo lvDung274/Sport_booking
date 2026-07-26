@@ -530,6 +530,9 @@ function logoutCustomer() {
     window.location.href = '/frontend/login.html';
 }
 
+
+
+
 function updateDetailMap(court, fullAddress) {
     const map = document.getElementById('googleMap');
     if (!map) return;

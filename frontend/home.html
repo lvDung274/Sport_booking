@@ -42,12 +42,7 @@
             </div>
             <div class="filter-field">
                 <i class="fa-solid fa-layer-group"></i>
-                <select id="heroTypeFilter">
-                    <option value="all">Tất cả loại sân</option>
-                    <option value="football">Bóng đá</option>
-                    <option value="badminton">Cầu lông</option>
-                    <option value="tennis">Tennis</option>
-                </select>
+                <select id="heroTypeFilter"></select>
             </div>
             <button class="btn-primary" onclick="searchAction()">
                 <i class="fa-solid fa-arrow-right"></i> Tìm sân
@@ -73,20 +68,14 @@
 <main class="container home-main">
     <aside class="sidebar">
         <h3>Bộ lọc</h3>
-         <p>Tinh chỉnh danh sách sân phù hợp với nhu cầu của bạn.</p>
+        <p>Tinh chỉnh danh sách sân phù hợp với nhu cầu của bạn.</p>
         <div class="filter-item">
             <label>Loại sân</label>
-            <select id="typeFilter">
-                <option value="all">Tất cả</option>
-                <option value="football">Bóng đá</option>
-                <option value="badminton">Cầu lông</option>
-                <option value="tennis">Tennis</option>
-            </select>
+            <select id="typeFilter"></select>
         </div>
-         <button class="btn-outline" onclick="resetFilters()">
+        <button class="btn-outline" onclick="resetFilters()">
             <i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc
         </button>
-
     </aside>
 
     <section class="court-section" id="courtSection">
@@ -105,7 +94,8 @@
     </section>
 </main>
 
-
+<script src="/frontend/js/court-types.js"></script>
 <script src="/frontend/js/home.js"></script>
 </body>
 </html>
+

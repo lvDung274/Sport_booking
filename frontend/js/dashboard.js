@@ -8,6 +8,10 @@ if (!token) {
     window.location.href = "/frontend/login.html";
 }
 
+populateCourtTypeSelect(document.getElementById("loaiSanId"), {
+    placeholder: "-- Chọn loại sân --",
+});
+
 // Biến hỗ trợ thao tác
 let isEditMode = false;
 let currentEditSanId = null;

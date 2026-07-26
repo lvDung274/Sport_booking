@@ -1,9 +1,9 @@
 -- =========================
 -- TẠO DATABASE
 -- =========================
-DROP DATABASE IF EXISTS sport_booking;
-CREATE DATABASE sport_booking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE sport_booking;
+DROP DATABASE IF EXISTS thethao1;
+CREATE DATABASE thethao1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE thethao1;
 
 -- =========================
 -- BẢNG NGƯỜI DÙNG
@@ -29,7 +29,12 @@ CREATE TABLE LoaiSan (
 INSERT INTO LoaiSan (tenLoai) VALUES
 ('Bóng đá'),
 ('Cầu lông'),
-('Pickleball');
+('Pickleball'),
+('Bóng bàn'),
+('Bóng rổ'),
+('Bóng chuyền'),
+('Tennis'),
+('Bơi lội');
 
 -- =========================
 -- BẢNG ĐỊA CHỈ
@@ -47,7 +52,7 @@ CREATE TABLE DiaChi (
 -- =========================
 -- BẢNG SÂN
 -- =========================
-CREATE TABLE San (
+CREATE TABLE san (
     sanId INT AUTO_INCREMENT PRIMARY KEY,
 
     chuSanId INT NOT NULL,

@@ -384,6 +384,9 @@ function logoutCustomer() {
     window.location.href = '/frontend/login.html';
 }
 
+
+
+
 function escapeHtml(value) {
     return String(value || '').replace(/[&<>"']/g, (char) => ({
         '&': '&amp;',
