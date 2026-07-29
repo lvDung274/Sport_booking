@@ -7,7 +7,12 @@ const User = require("../models/user.model");
 // ================= REGISTER =================
 exports.register = async (req, res) => {
     try {
-        const { ten, email, matKhau, role } = req.body;
+        const { ten, email, matKhau, gioiTinh, role } = req.body;
+
+        const allowedGenders = ["Nam", "Nu", "Khac"];
+        if (!gioiTinh || !allowedGenders.includes(gioiTinh)) {
+            return res.status(400).json({ message: "Vui lòng chọn giới tính hợp lệ" });
+        }
 
         const existingUser = await User.findByEmail(email);
 
@@ -21,6 +26,7 @@ exports.register = async (req, res) => {
             ten,
             email,
             matKhau: hashedPassword,
+            gioiTinh,
             role: role || "KhachHang"
         });
 

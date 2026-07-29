@@ -11,8 +11,8 @@ const User = {
 
     create: async (user) => {
         const [result] = await db.execute(
-            "INSERT INTO NguoiDung (ten, email, matKhau, role) VALUES (?, ?, ?, ?)",
-            [user.ten, user.email, user.matKhau, user.role]
+            "INSERT INTO NguoiDung (ten, email, matKhau, gioiTinh, role) VALUES (?, ?, ?, ?, ?)",
+            [user.ten, user.email, user.matKhau, user.gioiTinh, user.role]
         );
         return result;
     }

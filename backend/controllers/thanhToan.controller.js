@@ -62,7 +62,7 @@ exports.onlineAvailable = (req, res) => {
     });
 };
 
-exports.vnpayAvailable = (req, res) => {
+exports.vnpayAvailable = (req, res) => { 
     res.json({
         available: vnpayService.isConfigured(),
         message: vnpayService.isConfigured()
