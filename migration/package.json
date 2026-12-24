@@ -1,0 +1,12 @@
+{
+  "name": "migration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-off data copy from MySQL to PostgreSQL",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0",
+    "pg": "^8.23.1"
+  }
+}
