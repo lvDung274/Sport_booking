@@ -18,7 +18,7 @@ Ba bản **không đồng bộ dữ liệu** với nhau.
 
 **Mã nguồn:** ngày 25/12/2026 đã commit toàn bộ trên nhánh `lvDung2704` và đẩy lên https://github.com/lvDung274/Sport_booking (nhánh `main`, remote `lvdung274`, repo công khai). Remote `origin` vẫn là `namkai29/sport_booking`, không đẩy vào đó.
 
-**Đề cương:** file `.docx` ở thư mục gốc, đã sửa theo nhận xét ngày 25/12/2026. Bảng quy tắc R01–R13 trong đề cương là danh sách việc cần cài đặt; R01, R02, R04, R07–R11, R13 **chưa làm xong trong mã**.
+**Đề cương:** file `.docx` ở thư mục gốc, đã sửa theo nhận xét ngày 25/12/2026. Bảng quy tắc R01–R13 trong đề cương là danh sách việc cần cài đặt; R07–R11, R13 **chưa làm xong trong mã**. R01, R02, R04 đã sửa trong bản microservice ngày 25/12/2026, có test (`gradlew test` ở `booking-service`, `court-service`), đã commit và cập nhật bảng trạng thái trong đề cương. Giữ lại `backend/` và `frontend/`.
 
 **Tài liệu khác:** [microservices.md](microservices.md) (cách chạy và giới hạn của bản microservice), [api-checklist.md](api-checklist.md) (41 API và bảng đổi tên field).
 

@@ -7,6 +7,7 @@ import com.sportbooking.booking.repository.BookingRepository;
 import com.sportbooking.booking.util.Formats;
 import com.sportbooking.booking.util.Values;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -42,7 +43,9 @@ public class AvailabilityService {
             long booked = bookings.bookedQuantity(courtId, date, slot.timeSlotId(), BookingService.OCCUPYING);
             long available = Math.max(0, capacity - booked);
             String status = "Closed";
-            if (available <= 0) {
+            if (BookingService.hasStarted(date, LocalTime.parse(slot.startTime()))) {
+                status = "Closed";
+            } else if (available <= 0) {
                 status = "Full";
             } else if ("Mo".equals(slot.scheduleStatus())) {
                 status = slot.price() != null ? "Available" : "NoPrice";

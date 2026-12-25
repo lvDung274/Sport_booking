@@ -18,7 +18,9 @@ import com.sportbooking.booking.util.Formats;
 import com.sportbooking.booking.util.Values;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -66,6 +68,9 @@ public class BookingService {
     public static final List<BookingStatus> OCCUPYING =
             List.of(BookingStatus.PENDING, BookingStatus.CONFIRMED, BookingStatus.COMPLETED);
 
+    /** Courts are in Vietnam, whatever time zone the server runs in. */
+    static final ZoneId VIETNAM = ZoneId.of("Asia/Ho_Chi_Minh");
+
     private final BookingRepository bookings;
     private final PaymentRepository payments;
     private final Directory directory;
@@ -92,7 +97,7 @@ public class BookingService {
         if (date == null) {
             throw ApiException.badRequest("Ngày đặt không hợp lệ");
         }
-        if (date.isBefore(LocalDate.now())) {
+        if (date.isBefore(LocalDate.now(VIETNAM))) {
             throw ApiException.badRequest("Không thể đặt sân cho ngày đã qua");
         }
 
@@ -110,11 +115,15 @@ public class BookingService {
                 .findFirst()
                 .orElseThrow(() -> ApiException.badRequest("Sân hiện không mở cửa vào khung giờ này"));
 
+        if (hasStarted(date, LocalTime.parse(slot.startTime()))) {
+            throw ApiException.badRequest("Khung giờ này đã bắt đầu, vui lòng chọn khung giờ khác");
+        }
+
         // Held until commit: the count below and the insert cannot be interleaved with another booking
         bookings.lockCourt(courtId);
         long remaining = capacity - bookings.bookedQuantity(courtId, date, slotId, OCCUPYING);
         if (quantity > remaining) {
-            throw ApiException.badRequest(remaining <= 0 ? "Rất tiếc, khung giờ này đã hết sân"
+            throw new ApiException(HttpStatus.CONFLICT, remaining <= 0 ? "Rất tiếc, khung giờ này đã hết sân"
                     : "Chỉ còn " + remaining + " sân trống trong khung giờ này");
         }
 
@@ -202,7 +211,7 @@ public class BookingService {
         List<Booking> all = owned.isEmpty() ? List.of()
                 : bookings.findByCourtIdInOrderByBookingDateDescStartTimeDescIdAsc(owned);
         Map<Integer, Payment> paid = paymentsOf(all);
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(VIETNAM);
 
         int pending = 0;
         int confirmed = 0;
@@ -272,6 +281,11 @@ public class BookingService {
             throw ApiException.badRequest("Không thể chuyển trạng thái đơn theo thao tác này");
         }
         booking.setStatus(next);
+    }
+
+    /** A slot can no longer be booked once its start time is reached. */
+    static boolean hasStarted(LocalDate date, LocalTime start) {
+        return !date.atTime(start).isAfter(LocalDateTime.now(VIETNAM));
     }
 
     private Map<Integer, Payment> paymentsOf(List<Booking> list) {

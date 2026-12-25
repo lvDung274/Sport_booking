@@ -39,6 +39,7 @@ public class TimeSlotService {
         return slotsOf(courtId).stream().map(TimeSlotResponse::from).toList();
     }
 
+    @Transactional
     public Integer add(Integer courtId, String start, String end, Integer ownerId) {
         if (start == null || start.isBlank() || end == null || end.isBlank()) {
             throw ApiException.badRequest("Vui lòng nhập giờ bắt đầu và kết thúc");
@@ -56,6 +57,12 @@ public class TimeSlotService {
         }
         TimeSlot slot = new TimeSlot();
         slot.setCourt(courtAccess.requireOwned(courtId, ownerId));
+        slots.lockCourt(courtId);
+        // Bookings are counted per slot, so two overlapping slots would sell the same court twice
+        if (slots.findByCourtIdOrderByStartTime(courtId).stream()
+                .anyMatch(s -> startTime.isBefore(s.getEndTime()) && s.getStartTime().isBefore(endTime))) {
+            throw ApiException.badRequest("Khung giờ bị trùng với khung giờ đã có");
+        }
         slot.setStartTime(startTime);
         slot.setEndTime(endTime);
         try {
