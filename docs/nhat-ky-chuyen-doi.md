@@ -16,7 +16,9 @@ Cập nhật: 25/12/2026. Nhánh: `lvDung2704`.
 
 Ba bản **không đồng bộ dữ liệu** với nhau.
 
-**Lưu ý:** tính đến 25/12/2026, commit cuối là `9d22301` (chỉ có backend monolith). Giao diện mới, microservice và tài liệu **chưa commit**, đang chỉ nằm trên máy này.
+**Mã nguồn:** ngày 25/12/2026 đã commit toàn bộ trên nhánh `lvDung2704` và đẩy lên https://github.com/lvDung274/Sport_booking (nhánh `main`, remote `lvdung274`, repo công khai). Remote `origin` vẫn là `namkai29/sport_booking`, không đẩy vào đó.
+
+**Đề cương:** file `.docx` ở thư mục gốc, đã sửa theo nhận xét ngày 25/12/2026. Bảng quy tắc R01–R13 trong đề cương là danh sách việc cần cài đặt; R01, R02, R04, R07–R11, R13 **chưa làm xong trong mã**.
 
 **Tài liệu khác:** [microservices.md](microservices.md) (cách chạy và giới hạn của bản microservice), [api-checklist.md](api-checklist.md) (41 API và bảng đổi tên field).
 
@@ -147,7 +149,9 @@ PostgreSQL phải đang chạy. Bản này vẫn chạy được khi Config Serv
 Script chỉ đọc MySQL và từ chối chép nếu bảng PostgreSQL đã có dữ liệu.
 
 ## 5. Việc còn lại
-- [ ] Commit giao diện, microservice và tài liệu. Trước khi commit, kiểm tra không lẫn `.env`, `logs/`, `build/`, `.idea/`.
+- [x] Commit và đẩy giao diện, microservice, tài liệu (25/12/2026).
+- [ ] Cài đặt các quy tắc còn thiếu trong đề cương (chờ đồng ý trước khi sửa mã).
+- [ ] Dọn cấu hình mẫu của bản Node cũ trước khi nộp.
 - [ ] `README.md` ở thư mục gốc mới chỉ hướng dẫn bản Node.
 - [ ] Chưa làm cho microservice: fallback ở Gateway, xác thực giữa các service, tracing, Docker.
 - [x] Chạy được trong IntelliJ từ cửa sổ thư mục gốc (25/12/2026).
