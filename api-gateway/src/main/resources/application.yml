@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: api-gateway
+  # Cổng, đường đi (route) và Eureka nằm trong config-repo
+  config:
+    import: configserver:${CONFIG_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: true

@@ -14,10 +14,10 @@ Quyền: **Mở** = không cần đăng nhập, **Login** = có token, **OWNER**
 - [x] Múi giờ ứng dụng `Asia/Ho_Chi_Minh`.
 - [x] Mỗi API công khai mới phải thêm vào `SecurityConfig` (mặc định yêu cầu đăng nhập).
 - [x] Phục vụ ảnh tại `/uploads/courts/**` (cache 7 ngày, `immutable`).
-- [ ] Phục vụ `frontend/` tại `/`.
+- [x] Phục vụ giao diện tại `/` (bản sao trong `backend-spring/src/main/resources/static/`).
 - [x] Số `DECIMAL` (`price`, `totalPrice`, `amount`, `latitude`, `longitude`) trả dạng **chuỗi** (`"150000.00"`) như bản Node.
 - [x] Giờ dạng `HH:mm:ss`, ngày dạng `yyyy-MM-dd`.
-- [ ] Cập nhật `frontend/` theo đường dẫn và tên field mới.
+- [x] Cập nhật bản sao giao diện theo đường dẫn và tên field mới; `frontend/` gốc giữ nguyên cho bản Node.
 
 ## Bảng đổi tên field
 
@@ -186,7 +186,7 @@ Khác bản Node (có chủ đích): thiếu tên sân, tên quá dài hoặc t�
 
 ## Việc còn lại
 
-- [ ] Sửa `frontend/` theo đường dẫn và tên field mới, rồi cho Spring Boot phục vụ.
+- [x] Sửa bản sao `frontend/` theo đường dẫn và tên field mới, Spring Boot phục vụ ở cổng 5001; đã thử đăng nhập, quản lý sân, đặt sân trên Chrome.
 - [ ] Đăng ký VNPay sandbox và điền `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`; thử thanh toán thật.
 - [ ] Chép lại dữ liệu từ MySQL ngay trước khi chuyển hẳn.
 - [ ] Form đăng ký có ô số điện thoại nhưng không gửi lên server.

@@ -50,6 +50,10 @@ public class SecurityConfig {
                 "/api/v1/payments/vnpay/ipn")) {
             matchers.add(path.matcher(HttpMethod.GET, url));
         }
+        // the web pages served from classpath:/static
+        for (String url : List.of("/", "/*.html", "/css/**", "/js/**", "/favicon.ico")) {
+            matchers.add(path.matcher(HttpMethod.GET, url));
+        }
         return new OrRequestMatcher(matchers);
     }
 

@@ -1,0 +1,27 @@
+# Chỉ nghe trên máy này: người dùng đi qua Gateway, API /internal không lộ ra ngoài
+
+server:
+  address: 127.0.0.1
+  port: 5011
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/thethao1}?currentSchema=auth,public
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  flyway:
+    schemas: auth
+    default-schema: auth
+    # Cho phép database đã tạo bằng database/sport_booking.sql: đánh dấu là V1
+    baseline-on-migrate: true
+  jpa:
+    properties:
+      hibernate:
+        default_schema: auth
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}

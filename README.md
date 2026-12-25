@@ -27,7 +27,7 @@ VNPAY_IPN_PATH=/api/payments/vnpay/ipn
 ## Chạy project
 
 ```bash
-mysql -u root -p < database/sport_booking.sql
+mysql -u root -p < database/mysql/sport_booking.sql
 cd backend && npm install && node server.js
 ```
 

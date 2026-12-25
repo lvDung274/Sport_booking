@@ -1,0 +1,23 @@
+server:
+  port: 8080
+# Thứ tự quan trọng: booking-service đứng trước vì có vài đường dẫn nằm dưới /api/v1/courts
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - 'Path=/api/v1/auth/**'
+            - id: booking-service
+              uri: lb://booking-service
+              predicates:
+                - 'Path=/api/v1/bookings/**,/api/v1/owner/**,/api/v1/payments/**,/api/v1/courts/*/availability,/api/v1/courts/*/reviews/**'
+            - id: court-service
+              uri: lb://court-service
+              predicates:
+                - 'Path=/api/v1/courts/**,/api/v1/time-slots/**,/api/v1/schedules/**,/api/v1/prices/**,/uploads/courts/**'
+          trusted-proxies: '127\.0\.0\.1|0:0:0:0:0:0:0:1'

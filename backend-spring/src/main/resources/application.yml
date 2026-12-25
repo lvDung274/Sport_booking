@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: backend-spring
+  # Đọc thêm biến từ backend-spring/.env nếu có (file này không được commit)
+  # Cấu hình chung lấy từ Config Server; "optional" để vẫn chạy riêng được khi server này tắt
+  config:
+    import: optional:file:.env[.properties],optional:configserver:${CONFIG_URL:http://localhost:8888}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/thethao1}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  # Flyway quản lý schema, Hibernate chỉ kiểm tra
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+# Cổng 5001 để chạy song song với backend Node (5000) khi so sánh
+
+server:
+  port: ${PORT:5001}
+  # Đọc hết request quá lớn để client nhận được thông báo lỗi thay vì bị ngắt kết nối
+  tomcat:
+    max-swallow-size: -1
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  upload-dir: ${UPLOAD_DIR:uploads/courts}
+  # VNPay (sandbox): để trống nếu chưa đăng ký
+  base-url: ${APP_BASE_URL:http://localhost:5001}
+  vnpay:
+    tmn-code: ${VNPAY_TMN_CODE:}
+    hash-secret: ${VNPAY_HASH_SECRET:}
+    payment-url: ${VNPAY_PAYMENT_URL:https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
+    return-path: ${VNPAY_RETURN_PATH:/payment-result.html}

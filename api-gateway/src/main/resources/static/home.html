@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportHub - Hệ thống đặt sân chuyên nghiệp</title>
+
+    <!-- Nhúng CSS -->
+    <link rel="stylesheet" href="/css/home.css">
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo" onclick="location.href='/home.html'">SPORT<span>HUB</span></div>
+    <div class="nav-links">
+        <a class="active" href="/home.html"><i class="fa-solid fa-house"></i> Khám phá sân</a>
+        <a href="#courtSection"><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</a>
+        <a href="/history.html"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử đặt sân</a>
+    </div>
+    <div class="user-info">
+        <span id="homeUserName">Khách hàng</span>
+        <span class="avatar-pill"><i class="fa-solid fa-user"></i></span>
+        <button class="nav-action-btn" onclick="logoutCustomer()">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+        </button>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow"><i class="fa-solid fa-bolt"></i> Đặt sân nhanh trong vài phút</div>
+        <h1>Tìm sân phù hợp, chọn giờ trống và gửi yêu cầu ngay</h1>
+        <p>SportHub giúp bạn xem sân đang hoạt động, lọc theo loại sân và theo dõi đơn đặt sân trong một giao diện rõ ràng.</p>
+        <div class="search-panel">
+            <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Tìm tên sân hoặc khu vực...">
+            </div>
+            <div class="filter-field">
+                <i class="fa-solid fa-layer-group"></i>
+                <select id="heroTypeFilter"></select>
+            </div>
+            <button class="btn-primary" onclick="searchAction()">
+                <i class="fa-solid fa-arrow-right"></i> Tìm sân
+            </button>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong><i class="fa-solid fa-star"></i></strong>
+                <span>Xem đánh giá sân</span>
+            </div>
+            <div class="hero-stat">
+                <strong><i class="fa-solid fa-credit-card"></i></strong>
+                <span>Hỗ trợ thanh toán online</span>
+            </div>
+            <div class="hero-stat">
+                <strong>Realtime</strong>
+                <span>Trạng thái đơn rõ ràng</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container home-main">
+    <aside class="sidebar">
+        <h3>Bộ lọc</h3>
+        <p>Tinh chỉnh danh sách sân phù hợp với nhu cầu của bạn.</p>
+        <div class="filter-item">
+            <label>Loại sân</label>
+            <select id="typeFilter"></select>
+        </div>
+        <button class="btn-outline" onclick="resetFilters()">
+            <i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc
+        </button>
+    </aside>
+
+    <section class="court-section" id="courtSection">
+        <div class="section-title">
+            <div>
+                <h2>Sân đang hoạt động</h2>
+                <p id="courtSummary">Đang tải danh sách sân...</p>
+            </div>
+            <button class="btn-outline" onclick="fetchCourts()">
+                <i class="fa-solid fa-arrows-rotate"></i> Làm mới
+            </button>
+        </div>
+        <div class="court-grid" id="courtGrid">
+            <!-- JS sẽ tự động đổ dữ liệu sân vào đây -->
+        </div>
+    </section>
+</main>
+
+<script src="/js/court-types.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>
+

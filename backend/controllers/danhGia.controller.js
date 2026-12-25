@@ -5,7 +5,7 @@ const normalizeRating = (value) => {
     const rating = Number(value);
     return Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : null;
 };
- 
+ //Lấy toàn bộ đánh giá của một sân.
 exports.getCourtReviews = async (req, res) => {
     try {
         const { sanId } = req.params;
@@ -47,7 +47,7 @@ exports.getCourtReviews = async (req, res) => {
         res.status(500).json({ message: "Lỗi tải đánh giá sân" });
     }
 };
- 
+ // Kiểm tra xem người dùng có thể đánh giá sân hay không
 exports.getMyReviewEligibility = async (req, res) => {
     try {
         const { sanId } = req.params;
@@ -78,7 +78,7 @@ exports.getMyReviewEligibility = async (req, res) => {
         res.status(500).json({ message: "Lỗi kiểm tra quyền đánh giá" });
     }
 };
- 
+ // Tạo đánh giá mới cho sân
 exports.createReview = async (req, res) => {
     try {
         const { sanId } = req.params;

@@ -108,7 +108,16 @@
         border: 1px solid var(--border);
         outline: none; background: #fff; font-size: 14px;
       }
-      .field input:focus {
+      .field select {
+        width: 100%; padding: 12px 12px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        outline: none; background: #fff; font-size: 14px;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .field input:focus,
+      .field select:focus {
         border-color: rgba(5, 150, 105, 0.55);
         box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
       }
@@ -189,14 +198,25 @@
               <input id="fullname" type="text" placeholder="Nguyễn Văn A" autocomplete="name" required />
             </div>
             <div class="field">
-              <label for="phone">Số điện thoại (để liên hệ sân)</label>
-              <input id="phone" type="tel" placeholder="0xxx xxx xxx" autocomplete="tel" />
+              <label for="gioiTinh">Giới tính</label>
+              <select id="gioiTinh" required>
+                <option value="" disabled selected>Chọn giới tính</option>
+                <option value="Nam">Nam</option>
+                <option value="Nu">Nữ</option>
+                <option value="Khac">Khác</option>
+              </select>
             </div>
           </div>
 
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="name@domain.com" autocomplete="email" required />
+          <div class="two">
+            <div class="field">
+              <label for="phone">Số điện thoại (để liên hệ sân)</label>
+              <input id="phone" type="tel" placeholder="0xxx xxx xxx" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="name@domain.com" autocomplete="email" required />
+            </div>
           </div>
 
           <div class="two">
@@ -258,6 +278,7 @@
       const err = $("err");
       const ok = $("ok");
       const fullname = $("fullname");
+      const gioiTinh = $("gioiTinh");
       const phone = $("phone");
       const email = $("email");
       const password = $("password");
@@ -299,6 +320,7 @@
         clearMessage();
 
         const fullnameValue = fullname.value.trim();
+        const gioiTinhValue = gioiTinh.value;
         const phoneValue = phone.value.trim();
         const emailValue = email.value.trim();
         const passwordValue = password.value.trim();
@@ -307,6 +329,8 @@
 
         if (!fullnameValue) { showError("Vui lòng nhập họ và tên."); fullname.focus(); return; }
         if (fullnameValue.length < 2) { showError("Họ và tên phải có ít nhất 2 ký tự."); fullname.focus(); return; }
+
+        if (!gioiTinhValue) { showError("Vui lòng chọn giới tính."); gioiTinh.focus(); return; }
 
         const phoneRegex = /^(0|\+84)[0-9]{9,10}$/;
         if (phoneValue && !phoneRegex.test(phoneValue.replace(/\s+/g, ""))) {
@@ -340,7 +364,8 @@
             body: JSON.stringify({
               ten: fullnameValue,
               email: emailValue,
-              matKhau: passwordValue
+              matKhau: passwordValue,
+              gioiTinh: gioiTinhValue
             })
           });
 

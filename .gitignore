@@ -3,3 +3,7 @@
 !.env.example
 node_modules/
 backend/uploads/
+.idea/
+logs/
+build/
+.gradle/
